@@ -1,16 +1,16 @@
 /*
- * Bookings events operations.
+ * Blog posts operations.
  *
  * Rename these types and fields for your module.
  */
 
 import * as z from "zod/v4";
 import {
-  BookingEvent,
-  BookingEventsListResponse,
-} from "../bookings/event.js";
+  BlogPost,
+  BlogPostsListResponse,
+} from "../blog/post.js";
 
-export type EventsListParams = {
+export type PostsListParams = {
   page?: number | undefined;
   limit?: number | undefined;
   include?: string | string[] | undefined;
@@ -18,21 +18,21 @@ export type EventsListParams = {
   sort?: string | string[] | undefined;
 };
 
-export type EventGetParams = {
+export type PostGetParams = {
   include?: string | string[] | undefined;
 };
 
-export type ListEventsRequest = EventsListParams;
-export type ListEventsResponse = BookingEventsListResponse;
+export type ListPostsRequest = PostsListParams;
+export type ListPostsResponse = BlogPostsListResponse;
 
-export type GetEventRequest = EventGetParams & {
+export type GetPostRequest = PostGetParams & {
   id: number | string;
 };
 
-export type GetEventResponse = BookingEvent;
+export type GetPostResponse = BlogPost;
 
 /** @internal */
-export const EventsListParams$outboundSchema: z.ZodType<EventsListParams> = z
+export const PostsListParams$outboundSchema: z.ZodType<PostsListParams> = z
   .object({
     page: z.number().int().optional(),
     limit: z.number().int().optional(),
@@ -43,14 +43,14 @@ export const EventsListParams$outboundSchema: z.ZodType<EventsListParams> = z
   .loose();
 
 /** @internal */
-export const EventGetParams$outboundSchema: z.ZodType<EventGetParams> = z
+export const PostGetParams$outboundSchema: z.ZodType<PostGetParams> = z
   .object({
     include: z.union([z.string(), z.array(z.string())]).optional(),
   })
   .loose();
 
 /** @internal */
-export const GetEventRequest$outboundSchema: z.ZodType<GetEventRequest> = z
+export const GetPostRequest$outboundSchema: z.ZodType<GetPostRequest> = z
   .object({
     id: z.union([z.string(), z.number()]),
     include: z.union([z.string(), z.array(z.string())]).optional(),

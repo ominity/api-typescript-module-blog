@@ -1,30 +1,18 @@
-# Ominity API Module Template
+# Ominity Blog API Module
 
-This is a template repo for creating a modular Ominity API package that plugs into `@ominity/api-typescript`.
-
-See `RENAME_CHECKLIST.md` for the exact rename steps.
-
-## What to Rename
-
-- Package name in `package.json`
-- Source dialect in `package.json` (`@ominity/api-modules-template/source`)
-- Module name inside `src/sdk/index.ts`
-- Folder names under `src/models` and `src/funcs`
-- README examples
-
-If you plan to publish, remove `"private": true` in `package.json`.
+This is the **Blog** module for the Ominity API, plugging into `@ominity/api-typescript`.
 
 ## Install
 
 ```bash
-npm install @ominity/api-typescript
+npm install @ominity/api-typescript @ominity/api-modules-blog
 ```
 
 ## Usage (example)
 
 ```ts
 import { Ominity } from "@ominity/api-typescript";
-import { bookingsModule, BookingsModule } from "@ominity/api-modules-bookings";
+import { blogModule, BlogModule } from "@ominity/api-modules-blog";
 
 const ominity = new Ominity({
   serverURL: "https://tenant-a.ominity.com/api",
@@ -32,18 +20,18 @@ const ominity = new Ominity({
 });
 
 // Either option is supported
-ominity.use(BookingsModule);
+ominity.use(BlogModule);
 // or
-ominity.use(bookingsModule());
+ominity.use(blogModule());
 
 // Constructor option
 const ominity2 = new Ominity({
   serverURL: "https://tenant-a.ominity.com/api",
   security: { apiKey: process.env["OMINITY_API_KEY"] ?? "" },
-  modules: [bookingsModule()],
+  modules: [blogModule()],
 });
 
-const res = await ominity.modules.bookings.events.list({ page: 1, limit: 20 });
+const res = await ominity.modules.blog.posts.list({ page: 1, limit: 20 });
 console.log(res.items);
 ```
 

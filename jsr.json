@@ -1,5 +1,5 @@
 {
-  "name": "ominity-api-modules-template",
+  "name": "@ominity/api-modules-blog",
   "version": "0.0.0",
   "exports": {
     ".": "./src/index.ts",

@@ -8,29 +8,29 @@ import type {
   Ominity,
   OminityModuleDefinition,
 } from "@ominity/api-typescript";
-import { Bookings } from "./bookings/index.js";
+import { Blog } from "./blog/index.js";
 
-export { Bookings } from "./bookings/index.js";
+export { Blog } from "./blog/index.js";
 
-export type BookingsModule = Bookings;
+export type BlogModule = Blog;
 
-export function bookingsModule(): OminityModuleDefinition<
+export function blogModule(): OminityModuleDefinition<
   Ominity,
-  "bookings",
-  Bookings
+  "blog",
+  Blog
 > {
   return {
-    name: "bookings",
+    name: "blog",
     init(client: Ominity) {
-      return new Bookings(client._options);
+      return new Blog(client._options);
     },
   };
 }
 
-export const BookingsModule = bookingsModule();
+export const BlogModule = blogModule();
 
 declare module "@ominity/api-typescript" {
   interface OminityModules {
-    bookings: Bookings;
+    blog: Blog;
   }
 }
